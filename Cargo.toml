@@ -1,0 +1,28 @@
+[package]
+name = "mev-core"
+version = "0.1.0"
+edition = "2021"
+description = "A generic, chain-agnostic MEV trading framework: Collector -> Strategy -> BundleBuilder -> Executor"
+
+[features]
+default = []
+cache = ["dep:mapx", "dep:serde"]
+
+[dependencies]
+anyhow = "1"
+async-stream = "0.3"
+async-trait = "0.1"
+log = "0.4"
+tokio = { version = "1", features = ["sync", "rt", "rt-multi-thread", "macros", "time"] }
+tokio-stream = "0.1"
+
+mapx = { version = "0.1", optional = true, features = ["sync"] }
+serde = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+
+[[example]]
+name = "cache"
+required-features = ["cache"]
